@@ -1,96 +1,407 @@
 {% extends "base.html" %}
 {% block content %}
 
-<section class="hero">
-    <div class="hero-content">
-        <h1 class="hero-title">Transform Your Syllabus into a <span style="color: var(--accent);">Study Engine</span>
-        </h1>
-        <p class="hero-subtitle" style="max-width: 600px; margin: 0 auto 30px;">
-            The ultimate AI study planner. Upload your course syllabus, and Sage AI instantly generates a structured
-            study plan, custom flashcards, and intelligent practice quizzes. Stop organizing and start learning.
-        </p>
-        <div class="hero-cta">
-            {% if g.user %}
-            <a href="{{ url_for('dashboard') }}" class="btn primary large">Go to Dashboard</a>
-            {% else %}
-            <a href="{{ url_for('login') }}" class="btn primary large">Start Studying for Free</a>
-            {% endif %}
-        </div>
-    </div>
-</section>
+<div class="landing-page">
 
-<section style="margin-top: 80px;">
-    <h2 class="page-title" style="text-align: center; margin-bottom: 40px;">How Sage AI Works</h2>
-
-    <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 30px; max-width: 1100px; margin: 0 auto;">
-
-        <div class="card" style="text-align: center; flex: 1 1 300px; max-width: 350px;">
-            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round" style="margin-bottom: 15px;">
-                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                <polyline points="14 2 14 8 20 8"></polyline>
-                <line x1="12" y1="18" x2="12" y2="12"></line>
-                <polyline points="9 15 12 12 15 15"></polyline>
-            </svg>
-            <h3 class="empty-title">1. Upload Syllabus</h3>
-            <p class="muted">Simply upload your PDF syllabus or paste your course text. Our AI reads and structures your
-                entire semester.</p>
+    <!-- 1. Asymmetric Hero + Interactive Study Engine Preview -->
+    <section class="landing-section landing-hero" aria-label="Introduction">
+        <div class="landing-hero-copy">
+            <h1 class="landing-hero-title">
+                Turn your course syllabus into <span style="color: var(--accent);">notes, swipe cards, and practice quizzes</span>.
+            </h1>
+            <p class="landing-hero-subtitle">
+                Upload a PDF, DOCX, or pasted syllabus. Choose how your notes are written before generation, then study across Traditional Notes, Swipe Cards, and a Gamified Unit Map.
+            </p>
+            <div class="landing-hero-actions">
+                <a href="{{ url_for('login') }}" class="landing-btn primary">Start Studying for Free</a>
+                <a href="#how-it-works" class="landing-text-link">See how it works</a>
+            </div>
+            <p class="landing-hero-note">
+                Sign in with Google to start with 10 free credits. Supports PDF, DOCX, and raw text.
+            </p>
         </div>
 
-        <div class="card" style="text-align: center; flex: 1 1 300px; max-width: 350px;">
-            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round" style="margin-bottom: 15px;">
-                <rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect>
-                <rect x="9" y="9" width="6" height="6"></rect>
-                <line x1="9" y1="1" x2="9" y2="4"></line>
-                <line x1="15" y1="1" x2="15" y2="4"></line>
-                <line x1="9" y1="20" x2="9" y2="23"></line>
-                <line x1="15" y1="20" x2="15" y2="23"></line>
-                <line x1="20" y1="9" x2="23" y2="9"></line>
-                <line x1="20" y1="14" x2="23" y2="14"></line>
-                <line x1="1" y1="9" x2="4" y2="9"></line>
-                <line x1="1" y1="14" x2="4" y2="14"></line>
-            </svg>
-            <h3 class="empty-title">2. AI Generation</h3>
-            <p class="muted">Sage automatically extracts topics and generates detailed unit notes, saving you hours of
-                manual highlighting.</p>
+        <!-- ONE Signature Interactive Preview -->
+        <div class="landing-preview-card" aria-label="Interactive Study Engine Preview">
+            <div class="landing-preview-topbar">
+                <span class="landing-file-label">CS201_Syllabus.pdf — Unit 2</span>
+                <div class="landing-style-group" role="group" aria-label="Preview note style">
+                    <button type="button" class="landing-chip-btn active" data-style="exam">Exam-Oriented</button>
+                    <button type="button" class="landing-chip-btn" data-style="eli5">ELI5</button>
+                    <button type="button" class="landing-chip-btn" data-style="code">Code-Heavy</button>
+                </div>
+            </div>
+
+            <div class="landing-mode-tabs" role="tablist" aria-label="Study mode preview">
+                <button type="button" class="landing-mode-tab active" role="tab" aria-selected="true" data-mode="notes">Traditional Notes</button>
+                <button type="button" class="landing-mode-tab" role="tab" aria-selected="false" data-mode="cards">Swipe Cards</button>
+                <button type="button" class="landing-mode-tab" role="tab" aria-selected="false" data-mode="map">Gamified Map</button>
+            </div>
+
+            <div class="landing-preview-stage">
+                <!-- Mode 1: Traditional Notes -->
+                <div class="landing-preview-panel active" data-panel="notes">
+                    <div>
+                        <h2 class="landing-note-title" id="previewNoteTitle">Dijkstra's Shortest Path (Exam Focus)</h2>
+                        <p class="landing-note-body" id="previewNoteBody" style="margin-top: 8px;">
+                            Key exam rule: Dijkstra requires non-negative edge weights. Using a binary min-heap gives O((V + E) log V) time complexity. Expect trace tables on greedy vertex relaxation.
+                        </p>
+                    </div>
+                    <div class="landing-meta-row">
+                        <span class="landing-meta-tag">Read Notes (TTS)</span>
+                        <span class="landing-meta-tag">Export PDF</span>
+                        <span class="landing-meta-tag">Cheat Sheet</span>
+                        <span class="landing-meta-tag">Podcast: Alex &amp; Sam</span>
+                    </div>
+                </div>
+
+                <!-- Mode 2: Swipe Cards -->
+                <div class="landing-preview-panel" data-panel="cards">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <span class="landing-file-label" id="previewCardType">CONCEPT</span>
+                        <span class="landing-file-label" id="previewCardCounter">1 / 3</span>
+                    </div>
+                    <div class="landing-swipe-box">
+                        <h3 class="landing-note-title" id="previewCardTitle">Why does Dijkstra fail on negative edges?</h3>
+                        <p class="landing-note-body" id="previewCardBody" style="margin-top: 8px;">
+                            Once a vertex is popped from the priority queue, its distance is marked final. A later negative edge could offer a shorter path that is never revisited.
+                        </p>
+                        <div class="landing-swipe-actions">
+                            <button type="button" class="landing-swipe-btn review" id="previewBtnReview">Review Again</button>
+                            <button type="button" class="landing-swipe-btn gotit" id="previewBtnGotIt">Got It</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mode 3: Gamified Map -->
+                <div class="landing-preview-panel" data-panel="map">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <span class="landing-file-label">World 2: Graph Algorithms</span>
+                        <span class="landing-file-label" id="previewBossHp">Boss HP: 3 / 3</span>
+                    </div>
+                    <div class="landing-map-nodes">
+                        <div class="landing-map-node">
+                            <span>Level 2.1 — BFS &amp; DFS Traversal</span>
+                            <span style="color: var(--good);">Completed (+20 EXP)</span>
+                        </div>
+                        <div class="landing-map-node">
+                            <span>Level 2.2 — Dijkstra Relaxation</span>
+                            <span style="color: var(--accent);">Unlocked</span>
+                        </div>
+                        <div class="landing-map-node boss" style="flex-direction: column; align-items: stretch;">
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <span>Unit Boss Fight — Graph Mastery</span>
+                                <span style="color: var(--accent);">+100 EXP</span>
+                            </div>
+                            <p class="landing-note-body" id="previewBossPrompt" style="margin-top: 6px; font-size: 13px;">
+                                Which data structure keeps Dijkstra's extract-min step at O(log V)?
+                            </p>
+                            <div class="landing-boss-options">
+                                <button type="button" class="landing-boss-opt" data-correct="true">Binary Min-Heap</button>
+                                <button type="button" class="landing-boss-opt" data-correct="false">Unsorted Linked List</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. Pre-Generation Note Customization -->
+    <section class="landing-section" id="customization">
+        <div class="landing-custom-wrap">
+            <div class="landing-section-head" style="margin-bottom: 0;">
+                <h2 class="landing-section-title">Control how your notes are written before generation</h2>
+                <p class="landing-section-desc">
+                    Instead of generic one-size-fits-all summaries, Sage AI lets you combine style presets, target language difficulty, and your own custom instructions before a single note is generated.
+                </p>
+                <div class="landing-prompt-box">
+                    <strong>Custom Prompt Injection:</strong> Add up to 500 characters of personal study instructions (for example, prioritizing formulas or using specific domain analogies) and save defaults per account.
+                </div>
+            </div>
+
+            <div class="landing-preset-grid">
+                <div class="landing-preset-item">
+                    <strong>Exam-Oriented</strong>
+                    <span>Prioritizes testable definitions, high-yield facts, and common exam distinctions.</span>
+                </div>
+                <div class="landing-preset-item">
+                    <strong>Code &amp; Implementation</strong>
+                    <span>Biases technical syllabi toward working code snippets, pseudocode, and concrete examples.</span>
+                </div>
+                <div class="landing-preset-item">
+                    <strong>ELI5 Analogies</strong>
+                    <span>Simplifies dense academic phrasing using clear, everyday mental models.</span>
+                </div>
+                <div class="landing-preset-item">
+                    <strong>Step-by-Step</strong>
+                    <span>Structures explanations as numbered procedural walkthroughs instead of long prose.</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Three Synced Study Modes -->
+    <section class="landing-section" id="study-modes">
+        <div class="landing-section-head">
+            <h2 class="landing-section-title">Three study modes from a single syllabus upload</h2>
+            <p class="landing-section-desc">
+                One structured generation feeds every view. Your topic completion and progress stay synchronized whether you read, swipe, or clear levels on the map.
+            </p>
         </div>
 
-        <div class="card" style="text-align: center; flex: 1 1 300px; max-width: 350px;">
-            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round" style="margin-bottom: 15px;">
-                <circle cx="12" cy="12" r="10"></circle>
-                <circle cx="12" cy="12" r="6"></circle>
-                <circle cx="12" cy="12" r="2"></circle>
-            </svg>
-            <h3 class="empty-title">3. Master the Exam</h3>
-            <p class="muted">Test yourself with AI-generated MCQs, custom flashcards, and spaced repetition to guarantee
-                you ace the final.</p>
+        <div class="landing-grid-3">
+            <div class="landing-card">
+                <h3>Traditional Notes</h3>
+                <p>Full unit-by-unit explanations formatted for focused reading and offline review.</p>
+                <ul class="landing-list">
+                    <li>Built-in Read Notes (Text-to-Speech)</li>
+                    <li>One-click Export to PDF</li>
+                    <li>Condensed Cheat Sheet / Summary generator</li>
+                </ul>
+            </div>
+
+            <div class="landing-card">
+                <h3>Swipe Cards</h3>
+                <p>Atomic, single-concept micro-learning cards built for fast review on mobile or desktop.</p>
+                <ul class="landing-list">
+                    <li>Keyboard arrows and touch swipe navigation</li>
+                    <li>Bookmark cards for targeted follow-up</li>
+                    <li>Track confidence with Got It and Review Again</li>
+                </ul>
+            </div>
+
+            <div class="landing-card">
+                <h3>Gamified Map</h3>
+                <p>Each syllabus unit becomes a World with sequential topic levels and measurable progress.</p>
+                <ul class="landing-list">
+                    <li>Earn EXP and level up as topics are completed</li>
+                    <li>Daily study streak tracking</li>
+                    <li>3-HP Unit Boss Fights to unlock the next unit</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Active Practice & AI Tools -->
+    <section class="landing-section" id="practice-tools">
+        <div class="landing-section-head">
+            <h2 class="landing-section-title">Active recall and audio tools built into every unit</h2>
+            <p class="landing-section-desc">
+                Move from passive reading to exam readiness using practice tools tied directly to your uploaded course material.
+            </p>
         </div>
 
-    </div>
-</section>
+        <div class="landing-grid-2">
+            <div class="landing-card">
+                <h3>MCQ Quizzes &amp; Mastery Checks</h3>
+                <p>Generate unit multiple-choice quizzes and topic mastery checks that adapt to avoid repeating previously asked questions.</p>
+            </div>
+            <div class="landing-card">
+                <h3>Spaced-Repetition Flashcards</h3>
+                <p>Flip interactive flashcards per unit with interval and ease-factor scheduling so weak concepts resurface at the right time.</p>
+            </div>
+            <div class="landing-card">
+                <h3>AI-Evaluated Written Answers</h3>
+                <p>Practice long-form written exam questions and get direct feedback comparing your answer against the expected solution.</p>
+            </div>
+            <div class="landing-card">
+                <h3>Unit AI Tutor &amp; Podcast Mode</h3>
+                <p>Ask follow-up questions in a unit-scoped AI chat, upload extra study materials, or listen to a two-host (Alex &amp; Sam) audio breakdown.</p>
+            </div>
+        </div>
+    </section>
 
-<section style="margin-top: 80px; margin-bottom: 60px; max-width: 800px; margin-left: auto; margin-right: auto;">
-    <h2 class="page-title" style="text-align: center; margin-bottom: 30px;">Frequently Asked Questions</h2>
+    <!-- 5. How Sage AI Works (Refined 3-Step Flow) -->
+    <section class="landing-section" id="how-it-works">
+        <div class="landing-section-head">
+            <h2 class="landing-section-title">How Sage AI works</h2>
+            <p class="landing-section-desc">
+                Three steps from an unstructured syllabus file to an interactive study workspace.
+            </p>
+        </div>
 
-    <div class="qa">
-        <h3 style="margin: 0 0 8px 0;">Is this AI study planner really free?</h3>
-        <p class="muted" style="margin: 0;">Yes! You start with free credits to upload your syllabus and generate your
-            initial study materials.</p>
-    </div>
+        <div class="landing-grid-3">
+            <div class="landing-card">
+                <span class="landing-step-num">STEP 01</span>
+                <h3>Upload Syllabus</h3>
+                <p>Upload a PDF (including OCR fallback for scanned pages), DOCX file, or paste your raw syllabus text directly.</p>
+            </div>
 
-    <div class="qa">
-        <h3 style="margin: 0 0 8px 0;">What file types can I upload?</h3>
-        <p class="muted" style="margin: 0;">Currently, you can upload standard PDF files, DOCX files, or simply copy and
-            paste your raw text directly into the planner.</p>
-    </div>
+            <div class="landing-card">
+                <span class="landing-step-num">STEP 02</span>
+                <h3>Customize &amp; Generate</h3>
+                <p>Select your note style presets, language level, and custom prompt. Sage extracts units and topics into structured study data.</p>
+            </div>
 
-    <div class="qa">
-        <h3 style="margin: 0 0 8px 0;">Does it work for college and high school?</h3>
-        <p class="muted" style="margin: 0;">Absolutely. Whether you are studying for a high school biology test or a
-            college-level computer science final, the AI adapts to the complexity of your uploaded material.</p>
-    </div>
-</section>
+            <div class="landing-card">
+                <span class="landing-step-num">STEP 03</span>
+                <h3>Practice &amp; Master</h3>
+                <p>Study via Notes, Swipe Cards, or the Gamified Map, then test retention with flashcards, written evaluations, and Boss Fights.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. FAQ + Final CTA -->
+    <section class="landing-section" id="faq">
+        <div class="landing-section-head">
+            <h2 class="landing-section-title">Frequently asked questions</h2>
+        </div>
+
+        <div class="landing-faq-list">
+            <div class="landing-faq-item">
+                <h3>Is Sage AI free to start?</h3>
+                <p>Yes. When you sign in with Google, your account starts with 10 free credits so you can upload a syllabus and generate study materials right away.</p>
+            </div>
+
+            <div class="landing-faq-item">
+                <h3>What file types can I upload?</h3>
+                <p>You can upload PDF files, DOCX documents, or paste your syllabus text directly. You can also attach extra reference files to any syllabus later.</p>
+            </div>
+
+            <div class="landing-faq-item">
+                <h3>How is this different from pasting a syllabus into a general chatbot?</h3>
+                <p>Sage AI structures your syllabus into persistent units and topics, keeps your progress synced across Notes, Swipe Cards, and the Gamified Map, tracks spaced-repetition flashcards, and runs 3-HP Boss Fights.</p>
+            </div>
+
+            <div class="landing-faq-item">
+                <h3>Can I study offline or listen on the go?</h3>
+                <p>Yes. You can export your generated notes to PDF, use built-in Read Notes text-to-speech, or generate a two-host Podcast Mode episode per unit.</p>
+            </div>
+
+            <div class="landing-faq-item">
+                <h3>Does it work for both college and high school courses?</h3>
+                <p>Yes. You can choose your explanation level (easy, medium, or advanced) and customize note presets for anything from introductory biology to computer science.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="landing-section">
+        <div class="landing-bottom-cta">
+            <div>
+                <h2>Ready to organize your next exam?</h2>
+                <p>Sign in with Google to get 10 free credits and upload your first syllabus.</p>
+            </div>
+            <a href="{{ url_for('login') }}" class="landing-btn primary">Start Studying for Free</a>
+        </div>
+    </section>
+
+</div>
+
+<script>
+(() => {
+    const noteVariants = {
+        exam: {
+            title: "Dijkstra's Shortest Path (Exam Focus)",
+            body: "Key exam rule: Dijkstra requires non-negative edge weights. Using a binary min-heap gives O((V + E) log V) time complexity. Expect trace tables on greedy vertex relaxation."
+        },
+        eli5: {
+            title: "Dijkstra's Shortest Path (ELI5 Analogy)",
+            body: "Think of exploring roads from your house: always drive down the shortest known route next, update your map when you find a faster shortcut, and never revisit a town once settled."
+        },
+        code: {
+            title: "Dijkstra's Shortest Path (Code Focus)",
+            body: "Push (0, start) into heapq. While heap is non-empty, pop (dist, u); skip if dist > best[u]; for (v, w) in adj[u]: if dist + w < best[v], update best[v] and push."
+        }
+    };
+
+    const swipeDeck = [
+        {
+            type: "CONCEPT",
+            title: "Why does Dijkstra fail on negative edges?",
+            body: "Once a vertex is popped from the priority queue, its distance is marked final. A later negative edge could offer a shorter path that is never revisited."
+        },
+        {
+            type: "FORMULA",
+            title: "Time Complexity with Binary Min-Heap",
+            body: "O((V + E) log V) — each vertex is extracted at most once (V log V) and each edge triggers at most one heap push/decrease-key (E log V)."
+        },
+        {
+            type: "SUMMARY",
+            title: "When to switch to Bellman-Ford",
+            body: "Use Bellman-Ford whenever the graph contains negative edge weights or when you need to detect negative-weight cycles."
+        }
+    ];
+
+    // Style preset switcher
+    const styleBtns = document.querySelectorAll('.landing-chip-btn[data-style]');
+    const noteTitleEl = document.getElementById('previewNoteTitle');
+    const noteBodyEl = document.getElementById('previewNoteBody');
+    styleBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            styleBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            const v = noteVariants[btn.dataset.style];
+            if (v && noteTitleEl && noteBodyEl) {
+                noteTitleEl.textContent = v.title;
+                noteBodyEl.textContent = v.body;
+            }
+        });
+    });
+
+    // Mode tabs switcher
+    const modeTabs = document.querySelectorAll('.landing-mode-tab[data-mode]');
+    const panels = document.querySelectorAll('.landing-preview-panel[data-panel]');
+    modeTabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+            const target = tab.dataset.mode;
+            modeTabs.forEach(t => {
+                const active = t === tab;
+                t.classList.toggle('active', active);
+                t.setAttribute('aria-selected', active ? 'true' : 'false');
+            });
+            panels.forEach(p => {
+                p.classList.toggle('active', p.dataset.panel === target);
+            });
+        });
+    });
+
+    // Swipe card stepper
+    let cardIdx = 0;
+    const cardTypeEl = document.getElementById('previewCardType');
+    const cardCounterEl = document.getElementById('previewCardCounter');
+    const cardTitleEl = document.getElementById('previewCardTitle');
+    const cardBodyEl = document.getElementById('previewCardBody');
+
+    function renderSwipeCard() {
+        const item = swipeDeck[cardIdx];
+        if (!item) return;
+        cardTypeEl.textContent = item.type;
+        cardCounterEl.textContent = `${cardIdx + 1} / ${swipeDeck.length}`;
+        cardTitleEl.textContent = item.title;
+        cardBodyEl.textContent = item.body;
+    }
+
+    function advanceCard() {
+        cardIdx = (cardIdx + 1) % swipeDeck.length;
+        renderSwipeCard();
+    }
+
+    const btnReview = document.getElementById('previewBtnReview');
+    const btnGotIt = document.getElementById('previewBtnGotIt');
+    if (btnReview) btnReview.addEventListener('click', advanceCard);
+    if (btnGotIt) btnGotIt.addEventListener('click', advanceCard);
+
+    // Boss fight sample check
+    let bossHp = 3;
+    const hpEl = document.getElementById('previewBossHp');
+    const bossPromptEl = document.getElementById('previewBossPrompt');
+    const bossOpts = document.querySelectorAll('.landing-boss-opt');
+    bossOpts.forEach(opt => {
+        opt.addEventListener('click', () => {
+            const isCorrect = opt.dataset.correct === 'true';
+            if (isCorrect) {
+                opt.style.borderColor = 'var(--good)';
+                if (bossPromptEl) bossPromptEl.textContent = 'Correct! Binary Min-Heap keeps extract-min at O(log V). Unit 3 unlocked (+100 EXP).';
+            } else {
+                bossHp = Math.max(1, bossHp - 1);
+                opt.style.borderColor = 'var(--bad)';
+                if (hpEl) hpEl.textContent = `Boss HP: ${bossHp} / 3`;
+                if (bossPromptEl) bossPromptEl.textContent = 'Not quite (-1 HP). An unsorted list requires O(V) per extract-min. Try the other option.';
+            }
+        });
+    });
+})();
+</script>
 
 {% endblock %}

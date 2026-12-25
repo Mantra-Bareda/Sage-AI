@@ -41,9 +41,19 @@
                 <a href="{{ url_for('dashboard') }}">Dashboard</a>
                 <a href="{{ url_for('logout') }}">Logout</a>
             {% else %}
-                <a href="{{ url_for('login') }}">Sign In</a>
+                <div class="landing-nav-actions">
+                    <a href="{{ url_for('index') }}#study-modes" class="landing-nav-secondary">Study Modes</a>
+                    <a href="{{ url_for('index') }}#how-it-works" class="landing-nav-secondary">How It Works</a>
+                    <a href="{{ url_for('login') }}">Sign In</a>
+                </div>
             {% endif %}
-            <button class="btn ghost sm" id="btnToggleTheme" title="Toggle Light/Dark Mode" style="margin-left: 10px;">🌓 Theme</button>
+            <button class="btn ghost sm" id="btnToggleTheme" title="Toggle Light/Dark Mode" style="margin-left: 12px;">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="4"></circle>
+                    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+                </svg>
+                <span>Theme</span>
+            </button>
         </nav>
     </header>
 

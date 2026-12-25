@@ -470,6 +470,10 @@ def create_app() -> Flask:
 
     @app.get("/")
     def index():
+        if g.user:
+            if g.user["role"] == "admin":
+                return redirect(url_for("admin_dashboard"))
+            return redirect(url_for("dashboard"))
         return render_template("index.html", user=g.user)
 
     @app.get("/upload")
