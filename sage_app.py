@@ -45,7 +45,8 @@ MAX_CONTENT_LENGTH_MB = int(os.environ.get("MAX_CONTENT_LENGTH_MB", "20"))
 
 # Initialize Firebase Admin SDK
 try:
-    cred = credentials.Certificate(os.path.join(BASE_DIR, "firebase-adminsdk.json"))
+    firebase_key_path = os.getenv("FIREBASE_KEY_PATH", os.path.join(BASE_DIR, "firebase-adminsdk.json"))
+    cred = credentials.Certificate(firebase_key_path)
     firebase_admin.initialize_app(cred)
 except Exception as e:
     print(f"Warning: Firebase Admin SDK initialization failed. {e}")

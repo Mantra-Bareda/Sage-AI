@@ -61,3 +61,5 @@ uritemplate==4.2.0
 urllib3==2.7.0
 webencodings==0.5.1
 Werkzeug==3.1.8
+
+gunicorn==23.0.0
