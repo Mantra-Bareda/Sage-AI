@@ -1,0 +1,54 @@
+# Environments
+.venv/
+venv/
+env/
+ENV/
+my_local_env/
+master_env/
+
+# Secrets, Credentials & Local Config
+.env
+.env.*
+!.env.example
+firebase-adminsdk.json
+*firebase-adminsdk*.json
+*service-account*.json
+*.pem
+*.key
+
+# Databases & Session Data
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite3
+*.sqlite
+flask_session/
+
+# Uploads and User Files
+uploads/
+static/uploads/
+
+# Large Local Media / Scratch Files
+SAGE AI loading loop.mp4
+Sage AI Loading animation.mp4
+stress_test.py
+
+# Python Cache & Build
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+
+# Logs
+*.log
+logs/
+
+# IDE & OS Generated Files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

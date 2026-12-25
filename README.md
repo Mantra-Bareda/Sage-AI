@@ -117,21 +117,27 @@ Provides structured communication between the frontend and backend.
 
 ### Main Interface
 
-
-![Main Interface](assets/classroom_preview.png)
-
+```text
+![Main Interface](screenshots/home.png)
+```
 
 ### Document Upload
 
-
-![Document Upload](assets/dashboard_preview.png)
-
+```text
+![Document Upload](screenshots/upload.png)
+```
 
 ### AI Response
 
+```text
+![AI Output](screenshots/response.png)
+```
 
-![AI Output](assets/evaluation_preview.png)
+### Architecture (Optional)
 
+```text
+![Architecture](screenshots/architecture.png)
+```
 
 ## What I Learned
 
